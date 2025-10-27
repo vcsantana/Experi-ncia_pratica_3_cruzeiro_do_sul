@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPA - Demonstração de Funcionalidades</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .demo-section {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .demo-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        .demo-button:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>SPA Demo</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link" data-page="home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link" data-page="about">Sobre</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link" data-page="contact">Contato</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link" data-page="services">Serviços</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#demo" class="nav-link" data-page="demo">Demo</a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        <div id="app" class="app-container">
+            <!-- Content will be dynamically loaded here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 SPA Application. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/router.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/examples.js"></script>
+    
+    <script>
+        // Adicionar página de demonstração
+        spaApp.addTemplate('demo', () => `
+            <div class="page-content">
+                <h1 class="page-title">Demonstração de Funcionalidades</h1>
+                <p class="page-subtitle">Teste todas as funcionalidades extras da SPA</p>
+                
+                <div class="demo-section">
+                    <h3>🔔 Notificações</h3>
+                    <p>Teste o sistema de notificações:</p>
+                    <button class="demo-button" onclick="SPAUtils.showNotification('Notificação de sucesso!', 'success')">
+                        Sucesso
+                    </button>
+                    <button class="demo-button" onclick="SPAUtils.showNotification('Notificação de erro!', 'error')">
+                        Erro
+                    </button>
+                    <button class="demo-button" onclick="SPAUtils.showNotification('Notificação informativa!', 'info')">
+                        Info
+                    </button>
+                </div>
+
+                <div class="demo-section">
+                    <h3>💾 localStorage</h3>
+                    <p>Teste a persistência de dados:</p>
+                    <button class="demo-button" onclick="localStorageExample.saveCustomData('test', {message: 'Dados salvos!', timestamp: new Date()})">
+                        Salvar Dados
+                    </button>
+                    <button class="demo-button" onclick="console.log(localStorageExample.loadCustomData('test'))">
+                        Carregar Dados (ver console)
+                    </button>
+                    <button class="demo-button" onclick="localStorageExample.clearCustomData('test')">
+                        Limpar Dados
+                    </button>
+                </div>
+
+                <div class="demo-section">
+                    <h3>🎨 Animações</h3>
+                    <p>Teste as animações disponíveis:</p>
+                    <button class="demo-button" onclick="customAnimations.bounceElement(this)">
+                        Bounce
+                    </button>
+                    <button class="demo-button" onclick="customAnimations.fadeInElement(this)">
+                        Fade In
+                    </button>
+                    <button class="demo-button" onclick="customAnimations.slideInUpElement(this)">
+                        Slide Up
+                    </button>
+                </div>
+
+                <div class="demo-section">
+                    <h3>🔧 Utilitários</h3>
+                    <p>Teste as funções utilitárias:</p>
+                    <button class="demo-button" onclick="SPAUtils.showLoading()">
+                        Mostrar Loading
+                    </button>
+                    <button class="demo-button" onclick="setTimeout(() => SPAUtils.hideLoading(), 2000)">
+                        Esconder Loading (2s)
+                    </button>
+                </div>
+
+                <div class="demo-section">
+                    <h3>📝 Validação Customizada</h3>
+                    <p>Teste validação personalizada:</p>
+                    <input type="text" id="customField" placeholder="Digite algo..." style="padding: 10px; margin: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                    <button class="demo-button" onclick="customValidation.validateCustomField(document.getElementById('customField'))">
+                        Validar Campo
+                    </button>
+                </div>
+
+                <div class="demo-section">
+                    <h3>🎯 Eventos Customizados</h3>
+                    <p>Teste eventos personalizados:</p>
+                    <button class="demo-button" onclick="customEvents.dispatchCustomEvent('customEvent', {message: 'Evento disparado!'})">
+                        Disparar Evento
+                    </button>
+                    <div id="eventLog" style="margin-top: 10px; padding: 10px; background: #e9ecef; border-radius: 5px; min-height: 50px;">
+                        <strong>Log de Eventos:</strong><br>
+                        <span id="eventMessages"></span>
+                    </div>
+                </div>
+
+                <div class="demo-section">
+                    <h3>📊 Informações da SPA</h3>
+                    <div class="code-block">
+                        <strong>Rotas disponíveis:</strong> ${router.getRoutes().join(', ')}<br>
+                        <strong>Rota atual:</strong> ${router.getCurrentRoute()}<br>
+                        <strong>Última página:</strong> ${router.getLastPage()}<br>
+                        <strong>Dados do formulário:</strong> ${formValidator.loadFormData() ? 'Salvos' : 'Nenhum'}
+                    </div>
+                </div>
+            </div>
+        `);
+
+        // Escutar eventos customizados
+        customEvents.listenCustomEvent('customEvent', (event) => {
+            const eventMessages = document.getElementById('eventMessages');
+            if (eventMessages) {
+                eventMessages.innerHTML += `<br>${new Date().toLocaleTimeString()}: ${event.detail.message}`;
+            }
+        });
+    </script>
+</body>
+</html>
